@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 
+import java.util.Comparator;
 import java.util.stream.Collectors;
 
 public record ErroResponse(int status, String erro, String mensagem) {
@@ -21,6 +22,7 @@ public record ErroResponse(int status, String erro, String mensagem) {
 
     public static ResponseEntity<Object> validacao(BindingResult resultado) {
         String mensagem = resultado.getFieldErrors().stream()
+                .sorted(Comparator.comparing(FieldError::getField))
                 .map(FieldError::getDefaultMessage)
                 .distinct()
                 .collect(Collectors.joining("; "));
